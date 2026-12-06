@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Auralis</string>
+    <string name="app_tagline">Offline Hi-Fi Music Player</string>
+    <string name="about_crafted_line">Crafted with code</string>
+    <string name="about_author_line">By ozhino hayakawa</string>
+    <string name="about_email_line">meozhino@gmail.com</string>
+    <string name="about_github_line">GitHub: i-ashishh</string>
+    <string name="privacy_summary">Auralis has no internet permission, no account, no cloud sync, no ads, and no analytics. Your audio files stay read-only.</string>
+</resources>

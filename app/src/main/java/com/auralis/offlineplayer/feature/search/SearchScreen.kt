@@ -1,3 +1,4 @@
+
 package com.auralis.offlineplayer.feature.search
 
 import androidx.compose.foundation.layout.Arrangement
@@ -30,6 +31,7 @@ fun SearchScreen(
     onPlayFromList: (List<Track>, Int) -> Unit,
 ) {
     val tokens = LocalGlassTokens.current
+
     Column(
         modifier = Modifier.fillMaxSize().padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -40,6 +42,7 @@ fun SearchScreen(
             color = tokens.textPrimary,
             modifier = Modifier.padding(top = 12.dp),
         )
+
         OutlinedTextField(
             value = query,
             onValueChange = onQueryChange,
@@ -49,10 +52,21 @@ fun SearchScreen(
         )
 
         if (query.isBlank() && recentSearches.isNotEmpty()) {
-            Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                Text("Recent searches", style = MaterialTheme.typography.titleMedium, color = tokens.textPrimary)
-                TextButton(onClick = onClearHistory) { Text("Clear") }
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+            ) {
+                Text(
+                    "Recent searches",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = tokens.textPrimary,
+                )
+
+                TextButton(onClick = onClearHistory) {
+                    Text("Clear")
+                }
             }
+
             recentSearches.forEach { term ->
                 GlassCard(
                     modifier = Modifier.fillMaxWidth(),
@@ -65,10 +79,18 @@ fun SearchScreen(
                 }
             }
         } else if (query.isNotBlank() && results.isEmpty()) {
-            Text("No local matches for "$query".", color = tokens.textSecondary)
+            Text(
+                "No local matches for \"$query\".",
+                color = tokens.textSecondary,
+            )
         } else {
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                itemsIndexed(results, key = { _, t -> "search_${t.id}" }) { index, track ->
+            LazyColumn(
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                itemsIndexed(
+                    results,
+                    key = { _, track -> "search_${track.id}" },
+                ) { index, track ->
                     GlassCard(
                         modifier = Modifier.fillMaxWidth(),
                         onClick = {
@@ -77,9 +99,16 @@ fun SearchScreen(
                         },
                     ) {
                         Column {
-                            Text(track.title, style = MaterialTheme.typography.titleMedium, color = tokens.textPrimary)
                             Text(
-                                listOfNotNull(track.artist, track.album).joinToString(" - ").ifEmpty { track.fileName },
+                                track.title,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = tokens.textPrimary,
+                            )
+
+                            Text(
+                                listOfNotNull(track.artist, track.album)
+                                    .joinToString(" - ")
+                                    .ifEmpty { track.fileName },
                                 style = MaterialTheme.typography.labelMedium,
                                 color = tokens.textSecondary,
                             )

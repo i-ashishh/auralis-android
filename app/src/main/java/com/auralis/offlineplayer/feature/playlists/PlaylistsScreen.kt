@@ -1,3 +1,4 @@
+
 package com.auralis.offlineplayer.feature.playlists
 
 import androidx.compose.foundation.layout.Arrangement
@@ -52,6 +53,7 @@ fun PlaylistsScreen(
             color = tokens.textPrimary,
             modifier = Modifier.padding(top = 12.dp),
         )
+
         OutlinedTextField(
             value = newName,
             onValueChange = { newName = it.take(80) },
@@ -59,6 +61,7 @@ fun PlaylistsScreen(
             singleLine = true,
             modifier = Modifier.fillMaxWidth(),
         )
+
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Button(
                 onClick = {
@@ -71,6 +74,7 @@ fun PlaylistsScreen(
             ) {
                 Text("Create")
             }
+
             OutlinedButton(
                 onClick = {
                     val clean = newName.trim().ifEmpty { "Saved queue" }
@@ -94,13 +98,18 @@ fun PlaylistsScreen(
                         horizontalArrangement = Arrangement.SpaceBetween,
                     ) {
                         Column {
-                            Text(playlist.name, style = MaterialTheme.typography.titleMedium, color = tokens.textPrimary)
+                            Text(
+                                playlist.name,
+                                style = MaterialTheme.typography.titleMedium,
+                                color = tokens.textPrimary,
+                            )
                             Text(
                                 "${playlist.trackCount} tracks",
                                 style = MaterialTheme.typography.labelMedium,
                                 color = tokens.textSecondary,
                             )
                         }
+
                         GlassIconButton(
                             icon = Icons.Rounded.Delete,
                             contentDescription = "Delete playlist",
@@ -133,7 +142,7 @@ fun PlaylistsScreen(
                 }
             },
         ) {
-            Text("Deletes "${target.name}" only. Your audio files stay untouched.")
+            Text("Deletes \"${target.name}\" only. Your audio files stay untouched.")
         }
     }
 }
